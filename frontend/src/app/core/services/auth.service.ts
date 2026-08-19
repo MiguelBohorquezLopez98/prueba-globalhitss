@@ -44,7 +44,7 @@ export class AuthService {
   }
 
   clearSession(): void {
-    this.http.post(`${environment.apiUrl}/auth/logout`, {}).subscribe();
+    this.http.post(`${environment.apiUrl}/auth/logout`, {}).subscribe({ error: () => {} });
     localStorage.removeItem(this.TOKEN_KEY);
     localStorage.removeItem(this.USER_KEY);
     this.currentUser.set(null);
