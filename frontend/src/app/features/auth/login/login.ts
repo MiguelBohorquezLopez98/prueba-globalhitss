@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -35,7 +35,8 @@ export class LoginComponent implements OnInit {
     private fb: FormBuilder,
     private auth: AuthService,
     private router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private cdr: ChangeDetectorRef
   ) {
     this.form = this.fb.group({
       email:    ['', [Validators.required, Validators.email]],
@@ -61,7 +62,16 @@ export class LoginComponent implements OnInit {
     const { email, password } = this.form.value;
 
     this.auth.login(email, password)
-      .pipe(finalize(() => (this.loading = false)))
+      .pipe(
+        finalize(() => {
+          this.loading = false;
+          // Fuerza el repintado: la respuesta HTTP llega fuera del ciclo de
+          // deteccion de cambios automatico, asi que sin esto el mensaje de
+          // error / el fin del spinner no se ven hasta el proximo evento
+          // que Angular sí escuche (p. ej. foco en un input).
+          this.cdr.detectChanges();
+        })
+      )
       .subscribe({
         next: () => {
           if (!this.auth.isAdmin()) {

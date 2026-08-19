@@ -1,4 +1,4 @@
-import { Component, Inject, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, Inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
@@ -47,7 +47,8 @@ export class UserFormComponent implements OnInit {
     private fb: FormBuilder,
     private userSvc: UserService,
     public dialogRef: MatDialogRef<UserFormComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: UserFormData
+    @Inject(MAT_DIALOG_DATA) public data: UserFormData,
+    private cdr: ChangeDetectorRef
   ) {
     this.isEdit = !!data.user;
   }
@@ -115,6 +116,10 @@ export class UserFormComponent implements OnInit {
       error: err => {
         this.loading = false;
         this.dialogRef.disableClose = false;
+        // La respuesta HTTP llega fuera del ciclo automatico de deteccion de
+        // cambios: sin esto el spinner queda visible hasta el proximo evento
+        // que Angular escuche (ver el mismo fix en login.ts).
+        this.cdr.detectChanges();
         const msg = err?.error?.message ?? 'Ocurrió un error. Intente nuevamente.';
         Swal.fire({
           icon: 'error',

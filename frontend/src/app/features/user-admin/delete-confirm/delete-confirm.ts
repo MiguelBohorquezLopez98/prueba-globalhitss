@@ -1,4 +1,4 @@
-import { Component, Inject } from '@angular/core';
+import { ChangeDetectorRef, Component, Inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
@@ -36,7 +36,8 @@ export class DeleteConfirmComponent {
   constructor(
     private dialogRef: MatDialogRef<DeleteConfirmComponent>,
     private userSvc: UserService,
-    @Inject(MAT_DIALOG_DATA) private user: User
+    @Inject(MAT_DIALOG_DATA) private user: User,
+    private cdr: ChangeDetectorRef
   ) {}
 
   confirm(): void {
@@ -48,6 +49,7 @@ export class DeleteConfirmComponent {
       error: err => {
         this.loading = false;
         this.dialogRef.disableClose = false;
+        this.cdr.detectChanges();
         const msg = err?.error?.message ?? 'Ocurrió un error. Intente nuevamente.';
         Swal.fire({
           icon: 'error',
