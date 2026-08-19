@@ -1,0 +1,15 @@
+# backend/ y frontend/ tienen su propio .gitignore (vendor, node_modules, .env, dist, etc.)
+# Este archivo cubre solo la raiz del repo.
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores / IDEs
+.vscode/
+.idea/
+*.swp
+
+# Docker
+docker-compose.override.yml

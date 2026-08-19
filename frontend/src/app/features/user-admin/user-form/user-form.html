@@ -1,0 +1,157 @@
+<div class="uform">
+
+  @if (loading) {
+    <div class="dialog-loading-overlay">
+      <mat-spinner diameter="60" />
+    </div>
+  }
+
+  <!-- Title bar -->
+  <div class="uform__title-bar">
+    <span class="uform__title">{{ isEdit ? 'Editar usuario' : 'Registrar usuario' }}</span>
+    <button class="uform__close" type="button" (click)="cancel()">&#x2715;</button>
+  </div>
+
+  <!-- Body -->
+  <div class="uform__body">
+    <form [formGroup]="form">
+
+      <!-- Fila 1: Departamento / Cargo -->
+      <div class="uform__row">
+        <div class="uform__group">
+          <label class="uform__label">Departamento:</label>
+          <mat-form-field appearance="fill" class="uform__select-field" subscriptSizing="dynamic">
+            <mat-select formControlName="idDepartamento" placeholder="Seleccione un Departamento">
+              @for (dep of data.departamentos; track dep.id) {
+                <mat-option [value]="dep.id">{{ dep.nombre }}</mat-option>
+              }
+            </mat-select>
+            @if (form.get('idDepartamento')?.invalid && form.get('idDepartamento')?.touched) {
+              <mat-error>Seleccione un departamento</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <div class="uform__group">
+          <label class="uform__label">Cargo:</label>
+          <mat-form-field appearance="fill" class="uform__select-field" subscriptSizing="dynamic">
+            <mat-select formControlName="idCargo" placeholder="Seleccione un cargo">
+              @for (cargo of filteredCargos; track cargo.id) {
+                <mat-option [value]="cargo.id">{{ cargo.nombre }}</mat-option>
+              }
+            </mat-select>
+            @if (form.get('idCargo')?.invalid && form.get('idCargo')?.touched) {
+              <mat-error>Seleccione un cargo</mat-error>
+            }
+          </mat-form-field>
+        </div>
+      </div>
+
+      <!-- Fila 2: Usuario / Email -->
+      <div class="uform__row">
+        <div class="uform__group">
+          <label class="uform__label">Usuario:</label>
+          <mat-form-field appearance="outline" class="uform__text-field" subscriptSizing="dynamic">
+            <input matInput formControlName="usuario" />
+            @if (form.get('usuario')?.invalid && form.get('usuario')?.touched) {
+              <mat-error>El usuario es requerido</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <div class="uform__group">
+          <label class="uform__label">Email:</label>
+          <mat-form-field appearance="outline" class="uform__text-field" subscriptSizing="dynamic">
+            <input matInput formControlName="email" type="email" />
+            @if (form.get('email')?.hasError('email')) {
+              <mat-error>Email inválido</mat-error>
+            }
+          </mat-form-field>
+        </div>
+      </div>
+
+      <!-- Fila 3: Primer Nombre / Segundo Nombre -->
+      <div class="uform__row">
+        <div class="uform__group">
+          <label class="uform__label">Primer Nombre:</label>
+          <mat-form-field appearance="outline" class="uform__text-field" subscriptSizing="dynamic">
+            <input matInput formControlName="primerNombre" (input)="onNameInput('primerNombre', $event)" />
+            @if (form.get('primerNombre')?.hasError('required') && form.get('primerNombre')?.touched) {
+              <mat-error>El primer nombre es requerido</mat-error>
+            }
+            @if (form.get('primerNombre')?.hasError('pattern') && form.get('primerNombre')?.touched) {
+              <mat-error>Solo se permiten letras</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <div class="uform__group">
+          <label class="uform__label">Segundo Nombre:</label>
+          <mat-form-field appearance="outline" class="uform__text-field" subscriptSizing="dynamic">
+            <input matInput formControlName="segundoNombre" (input)="onNameInput('segundoNombre', $event)" />
+            @if (form.get('segundoNombre')?.hasError('pattern') && form.get('segundoNombre')?.touched) {
+              <mat-error>Solo se permiten letras</mat-error>
+            }
+          </mat-form-field>
+        </div>
+      </div>
+
+      <!-- Fila 4: Primer Apellido / Segundo Apellido -->
+      <div class="uform__row">
+        <div class="uform__group">
+          <label class="uform__label">Primer Apellido:</label>
+          <mat-form-field appearance="outline" class="uform__text-field" subscriptSizing="dynamic">
+            <input matInput formControlName="primerApellido" (input)="onNameInput('primerApellido', $event)" />
+            @if (form.get('primerApellido')?.hasError('required') && form.get('primerApellido')?.touched) {
+              <mat-error>El primer apellido es requerido</mat-error>
+            }
+            @if (form.get('primerApellido')?.hasError('pattern') && form.get('primerApellido')?.touched) {
+              <mat-error>Solo se permiten letras</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <div class="uform__group">
+          <label class="uform__label">Segundo Apellido:</label>
+          <mat-form-field appearance="outline" class="uform__text-field" subscriptSizing="dynamic">
+            <input matInput formControlName="segundoApellido" (input)="onNameInput('segundoApellido', $event)" />
+            @if (form.get('segundoApellido')?.hasError('pattern') && form.get('segundoApellido')?.touched) {
+              <mat-error>Solo se permiten letras</mat-error>
+            }
+          </mat-form-field>
+        </div>
+      </div>
+
+      <!-- Contraseña solo al crear -->
+      @if (!isEdit) {
+        <div class="uform__row">
+          <div class="uform__group">
+            <label class="uform__label">Contraseña:</label>
+            <mat-form-field appearance="outline" class="uform__text-field" subscriptSizing="dynamic">
+              <input matInput formControlName="password" type="password" />
+              @if (form.get('password')?.hasError('required') && form.get('password')?.touched) {
+                <mat-error>La contraseña es requerida</mat-error>
+              }
+              @if (form.get('password')?.hasError('minlength') && form.get('password')?.touched) {
+                <mat-error>Mínimo 6 caracteres</mat-error>
+              }
+            </mat-form-field>
+          </div>
+          <div></div>
+        </div>
+      }
+
+    </form>
+  </div>
+
+  <!-- Action bar -->
+  <div class="uform__action-bar">
+    <button class="uform__btn uform__btn--primary" type="button" (click)="submit()" [disabled]="form.invalid || loading">
+      {{ isEdit ? 'Actualizar' : 'Registrar' }}
+    </button>
+    <button class="uform__btn uform__btn--cancel" type="button" (click)="cancel()" [disabled]="loading">
+      Cancelar
+    </button>
+  </div>
+
+</div>

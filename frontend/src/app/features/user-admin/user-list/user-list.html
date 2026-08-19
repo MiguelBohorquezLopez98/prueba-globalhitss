@@ -1,0 +1,125 @@
+<div class="l-page">
+
+  <!-- Header superior: título + toolbar (fondo #f3f4f6, borde 2px #c3c8d2) -->
+  <div class="l-header">
+    <div class="l-header__top">
+      <p class="user-table__subtitle">Módulo de Administración</p>
+      <h1 class="user-table__title">Administración de usuarios</h1>
+    </div>
+
+    <div class="l-header__toolbar">
+      <!-- Filtro Departamento -->
+      <mat-form-field class="user-table__filter" appearance="fill" subscriptSizing="dynamic">
+        <mat-select
+          placeholder="Seleccione un Departamento"
+          [value]="filterDep()"
+          (selectionChange)="filterDep.set($event.value)">
+          <mat-option [value]="null">Todos</mat-option>
+          @for (dep of departamentos(); track dep.id) {
+            <mat-option [value]="dep.id">{{ dep.nombre }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <!-- Filtro Cargo -->
+      <mat-form-field class="user-table__filter" appearance="fill" subscriptSizing="dynamic">
+        <mat-select
+          placeholder="Seleccione un Cargo"
+          [value]="filterCargo()"
+          (selectionChange)="filterCargo.set($event.value)">
+          <mat-option [value]="null">Todos</mat-option>
+          @for (cargo of filteredCargosForFilter(); track cargo.id) {
+            <mat-option [value]="cargo.id">{{ cargo.nombre }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <!-- Acciones: Crear + Logout -->
+      <div class="user-table__toolbar-actions">
+        @if (isAdmin()) {
+          <button class="user-table__btn-crear" (click)="openCreate()">
+            Crear nuevo usuario
+          </button>
+        }
+        <button mat-icon-button (click)="logout()" title="Cerrar sesión">
+          <mat-icon>logout</mat-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenido: tabla -->
+  <div class="l-content">
+    <div class="user-table__card">
+      @if (loading()) {
+        <div class="l-spinner-overlay">
+          <mat-spinner diameter="40" />
+        </div>
+      } @else {
+        <div class="user-table__scroll-wrap">
+        <table mat-table [dataSource]="filteredUsers()" class="user-table__mat-table">
+
+          <ng-container matColumnDef="usuario">
+            <th mat-header-cell *matHeaderCellDef class="user-table__col-header">Usuario</th>
+            <td mat-cell *matCellDef="let u" class="user-table__cell">{{ u.usuario }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="primerNombre">
+            <th mat-header-cell *matHeaderCellDef class="user-table__col-header">Nombres</th>
+            <td mat-cell *matCellDef="let u" class="user-table__cell">{{ u.primerNombre }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="primerApellido">
+            <th mat-header-cell *matHeaderCellDef class="user-table__col-header">Apellidos</th>
+            <td mat-cell *matCellDef="let u" class="user-table__cell">{{ u.primerApellido }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="departamento">
+            <th mat-header-cell *matHeaderCellDef class="user-table__col-header">Departamento</th>
+            <td mat-cell *matCellDef="let u" class="user-table__cell">{{ u.departamento?.nombre }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="cargo">
+            <th mat-header-cell *matHeaderCellDef class="user-table__col-header">Cargo</th>
+            <td mat-cell *matCellDef="let u" class="user-table__cell">{{ u.cargo?.nombre }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="email">
+            <th mat-header-cell *matHeaderCellDef class="user-table__col-header">Email</th>
+            <td mat-cell *matCellDef="let u" class="user-table__cell">{{ u.email }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="acciones">
+            <th mat-header-cell *matHeaderCellDef class="user-table__col-header">Acciones</th>
+            <td mat-cell *matCellDef="let u" class="user-table__cell">
+              @if (isAdmin()) {
+                <div class="user-table__actions">
+                  <button class="user-table__action user-table__action--edit" (click)="openEdit(u)">
+                    <mat-icon>edit</mat-icon> Editar
+                  </button>
+                  @if (auth.currentUser()?.id !== u.id) {
+                    <button class="user-table__action user-table__action--delete" (click)="openDelete(u)">
+                      <mat-icon>delete</mat-icon> Eliminar
+                    </button>
+                  }
+                </div>
+              }
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"
+              (mouseenter)="hoveredRow.set(row)"
+              (mouseleave)="hoveredRow.set(null)"
+              [class.row-hovered]="hoveredRow() === row"></tr>
+        </table>
+        </div>
+
+        <div class="user-table__footer">
+          Total Registros: {{ filteredUsers().length }}
+        </div>
+      }
+    </div>
+  </div>
+
+</div>

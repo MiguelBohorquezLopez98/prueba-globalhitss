@@ -1,0 +1,45 @@
+@use '../theme/theme' as t;
+
+.l-page {
+  min-height: 100vh;
+  background: #f3f4f6;
+  display: flex;
+  flex-direction: column;
+}
+
+// Header superior (bg #f3f4f6, border-bottom 2px #c3c8d2)
+.l-header {
+  background: #f3f4f6;
+  border-bottom: 2px solid #c3c8d2;
+  padding: 28px 34px 0;
+  min-height: 172px;
+  display: flex;
+  flex-direction: column;
+
+  @media (max-width: 768px) {
+    padding: 16px 16px 0;
+    min-height: unset;
+  }
+}
+
+.l-header__top {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.l-header__toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 0 20px;
+  flex-wrap: wrap;
+}
+
+// Cuerpo de la página
+.l-content {
+  padding: 28px 34px;
+  flex: 1;
+
+  @media (max-width: 768px) { padding: 16px; }
+}

@@ -1,0 +1,85 @@
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: prueba_sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: "Password123"
+      MSSQL_PID: "Express"
+    ports:
+      - "1434:1433"
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+    networks:
+      - prueba_network
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P 'Password123' -Q 'SELECT 1' -No"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 45s
+
+  db-init:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: prueba_db_init
+    networks:
+      - prueba_network
+    depends_on:
+      db:
+        condition: service_healthy
+    entrypoint: >
+      /bin/bash -c "
+      /opt/mssql-tools18/bin/sqlcmd -S db -U sa -P 'Password123' -No
+      -Q \"IF NOT EXISTS (SELECT * FROM sys.databases WHERE name = 'prueba') CREATE DATABASE prueba\"
+      "
+    restart: "no"
+
+  app:
+    build:
+      context: ./docker/php
+      dockerfile: Dockerfile
+    container_name: prueba_app
+    volumes:
+      - ./backend:/var/www/html
+    networks:
+      - prueba_network
+    depends_on:
+      db:
+        condition: service_healthy
+      db-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  webserver:
+    image: nginx:alpine
+    container_name: prueba_nginx
+    ports:
+      - "8080:80"
+    volumes:
+      - ./backend:/var/www/html
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+    networks:
+      - prueba_network
+    depends_on:
+      - app
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: prueba_frontend
+    ports:
+      - "4200:80"
+    networks:
+      - prueba_network
+    depends_on:
+      - webserver
+    restart: unless-stopped
+
+networks:
+  prueba_network:
+    driver: bridge
+
+volumes:
+  sqlserver_data:

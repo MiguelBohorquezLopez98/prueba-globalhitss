@@ -1,0 +1,12 @@
+@use '../theme/theme' as t;
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: t.$font-family;
+  background: t.$color-bg;
+  color: t.$color-text;
+  min-height: 100vh;
+}
+
+a { text-decoration: none; color: inherit; }

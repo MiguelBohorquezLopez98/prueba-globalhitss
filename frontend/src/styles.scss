@@ -1,0 +1,48 @@
+// --- Todos los @use primero (obligatorio en SCSS) ---
+@use '@angular/material' as mat;
+@use './styles/theme/theme' as t;
+@use './styles/base/reset';
+@use './styles/layout/l-main';
+@use './styles/modules/m-user-table';
+@use './styles/modules/m-user-dialog';
+@use './styles/modules/m-login';
+@use './styles/state/is-loading';
+
+// --- Material theme ---
+html {
+  height: 100%;
+  @include mat.theme((
+    color: (
+      primary: mat.$azure-palette,
+      tertiary: mat.$blue-palette,
+    ),
+    typography: (
+      plain-family: #{t.$font-name},
+      brand-family: #{t.$font-name},
+    ),
+    density: 0,
+  ));
+}
+
+body {
+  color-scheme: light;
+  margin: 0;
+  height: 100%;
+  font-family: t.$font-family;
+  background: t.$color-bg;
+  color: t.$color-text;
+}
+
+// Material overrides globales
+.mat-column-acciones { text-align: right !important; }
+
+// Ensure all Material typography inherits the brand font
+.mdc-data-table__header-cell,
+.mdc-data-table__cell,
+.mat-mdc-form-field,
+.mat-mdc-button,
+.mat-mdc-dialog-title,
+.mat-mdc-dialog-content,
+.mat-mdc-select-value {
+  font-family: t.$font-family !important;
+}

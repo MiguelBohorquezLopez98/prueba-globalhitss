@@ -1,0 +1,10 @@
+.is-loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.l-spinner-overlay {
+  display: flex;
+  justify-content: center;
+  padding: 48px 0;
+}

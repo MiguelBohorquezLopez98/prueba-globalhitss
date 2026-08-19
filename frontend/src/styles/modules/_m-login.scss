@@ -1,0 +1,109 @@
+@use '../theme/theme' as t;
+
+.login {
+  min-height: 100vh;
+  display: flex;
+
+  &__panel {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 32px;
+
+    &--brand {
+      background: t.$color-primary;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    &--form {
+      background: #ffffff;
+    }
+  }
+
+  // Left side branding
+  &__brand {
+    text-align: center;
+    color: #ffffff;
+  }
+
+  &__brand-icon {
+    font-size: 64px;
+    width: 64px;
+    height: 64px;
+    opacity: 0.9;
+    margin-bottom: 20px;
+  }
+
+  &__brand-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #ffffff;
+    font-family: t.$font-family;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  &__brand-sub {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.7);
+    font-family: t.$font-family;
+  }
+
+  // Right side form card
+  &__card {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  &__logo {
+    margin-bottom: 32px;
+  }
+
+  &__subtitle {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: t.$color-text-secondary;
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+
+  &__title {
+    font-size: 26px;
+    font-weight: 700;
+    color: t.$color-text;
+    font-family: t.$font-family;
+    margin: 0;
+  }
+
+  &__field {
+    width: 100%;
+    margin-bottom: 8px;
+  }
+
+  &__submit {
+    width: 100%;
+    margin-top: 16px;
+    height: 44px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  &__error {
+    color: t.$color-delete;
+    font-size: 13px;
+    margin-top: 8px;
+    text-align: center;
+  }
+
+  // Responsive: stack vertically on mobile
+  @media (max-width: 768px) {
+    flex-direction: column;
+
+    &__panel--brand { min-height: 200px; flex: none; padding: 32px 24px; }
+    &__panel--form  { flex: 1; padding: 32px 24px; }
+  }
+}

@@ -1,0 +1,237 @@
+@use '../theme/theme' as t;
+
+// ── Tokens exactos del Figma Desktop-1 ─────────────────────
+$ft-bg:           #f3f4f6;
+$ft-border:       #c3c8d2;     // borde header superior
+$ft-filter-bg:    #e0e7eb;     // combobox filtros
+$ft-filter-ph:    #93a4c2;     // placeholder filtros
+$ft-btn-crear-bg: #e0e2e6;     // botón "Crear nuevo usuario"
+$ft-text:         #435370;
+$ft-row-border:   #eeeff2;     // bordes de filas tabla
+$ft-footer-bg:    #f8f9fa;
+$ft-edit:         #159649;
+$ft-delete:       #e51156;
+
+// ── Header de página ─────────────────────────────────────────
+.user-table {
+
+  &__subtitle {
+    font-family: 'Red Hat Display', sans-serif;
+    font-size: 16px;
+    font-weight: 300;          // Light, igual que Figma
+    color: $ft-text;
+    margin: 0 0 4px;
+    line-height: normal;
+  }
+
+  &__title {
+    font-family: 'Red Hat Display', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: $ft-text;
+    margin: 0;
+    line-height: normal;
+  }
+
+  // ── Toolbar: filtros + acciones ──────────────────────────
+  &__toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 0 16px;
+    flex-wrap: wrap;
+
+    &-filters { display: flex; gap: 12px; flex-wrap: wrap; }
+    &-actions  { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  }
+
+  // ── Combobox de filtro (fill + #e0e7eb + radius 3px) ────
+  &__filter {
+    width: 344px;
+    min-width: 200px;
+
+    @media (max-width: 768px) { width: 100%; min-width: unset; }
+
+    // Propiedad CSS de Angular Material 21 para el fondo fill
+    --mdc-filled-text-field-container-color: #{$ft-filter-bg};
+    --mdc-filled-text-field-focus-container-color: #{$ft-filter-bg};
+    --mdc-filled-text-field-hover-container-color: #{$ft-filter-bg};
+
+    .mat-mdc-text-field-wrapper {
+      background: $ft-filter-bg !important;
+      border-radius: 3px !important;
+      padding: 0 14px !important;
+    }
+
+    .mdc-text-field--filled { background: $ft-filter-bg !important; }
+    .mat-mdc-form-field-focus-overlay { display: none !important; }
+
+    // Altura 44px como en el Figma
+    .mat-mdc-form-field-flex  { height: 44px; align-items: center; }
+    .mat-mdc-form-field-infix { padding: 0 !important; min-height: unset; }
+    .mdc-line-ripple           { display: none !important; }
+    .mat-mdc-form-field-subscript-wrapper { margin: 0; }
+
+    // Texto seleccionado
+    .mat-mdc-select-value { color: $ft-text; font-size: 16px; font-family: 'Roboto', sans-serif; }
+
+    // Placeholder: Roboto Light #93a4c2
+    .mat-mdc-select-placeholder {
+      color: $ft-filter-ph !important;
+      font-size: 16px;
+      font-family: 'Roboto', sans-serif;
+      font-weight: 300;
+    }
+
+    .mat-mdc-select-arrow { color: $ft-text; }
+
+    .mdc-text-field--filled .mdc-line-ripple::before,
+    .mdc-text-field--filled .mdc-line-ripple::after { display: none !important; }
+  }
+
+  // ── Botón "Crear nuevo usuario" (bg #e0e2e6, radius 3px) ─
+  &__btn-crear {
+    background: $ft-btn-crear-bg !important;
+    color: $ft-text !important;
+    border: none !important;
+    border-radius: 3px !important;
+    font-family: 'Roboto', sans-serif !important;
+    font-size: 16px !important;
+    font-weight: 400 !important;
+    height: 44px !important;
+    padding: 0 20px !important;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: opacity 0.15s;
+
+    &:hover { opacity: 0.85; }
+  }
+
+  // ── Tabla (card) ─────────────────────────────────────────
+  &__card {
+    background: #ffffff;
+    border: 1px solid $ft-row-border;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  &__scroll-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  &__mat-table {
+    width: 100%;
+    min-width: 720px;
+    background: #ffffff !important;
+  }
+
+  // Headers: Roboto Bold 16px #435370, height 71px
+  &__col-header {
+    font-family: 'Roboto', sans-serif !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    color: $ft-text !important;
+    height: 71px !important;
+    border-bottom: 1px solid $ft-row-border !important;
+    text-align: center !important;
+  }
+
+  // Celdas: Roboto Regular 16px #435370, height 62px
+  &__cell {
+    font-family: 'Roboto', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: $ft-text;
+    height: 62px;
+    border-bottom: 1px solid $ft-row-border !important;
+    text-align: center;
+  }
+
+  // ── Botones Editar / Eliminar (bg blanco, 112×39, r4) ───
+  &__actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__action {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    width: 112px;
+    height: 39px;
+    justify-content: center;
+    background: #ffffff;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: 'Roboto', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    transition: background 0.15s, border-color 0.15s;
+
+    mat-icon {
+      font-size: 19px;
+      width: 19px;
+      height: 19px;
+      line-height: 19px;
+    }
+
+    &--edit {
+      color: $ft-edit;
+      &:hover {
+        background: #c4f5d8;
+        border-color: #159649;
+      }
+    }
+
+    &--delete {
+      color: $ft-delete;
+      &:hover {
+        background: #f5dddf;
+        border-color: #e51156;
+      }
+    }
+  }
+
+  // ── Footer ──────────────────────────────────────────────
+  &__footer {
+    background: $ft-footer-bg;
+    border-top: 1px solid $ft-row-border;
+    border-radius: 0 0 4px 4px;
+    height: 77px;
+    display: flex;
+    align-items: center;
+    padding: 0 33px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: $ft-text;
+  }
+}
+
+// ── Row hover — clase aplicada vía Angular (mouseenter/mouseleave) ──
+tr.mat-mdc-row {
+  cursor: pointer;
+}
+
+tr.row-hovered td.mat-mdc-cell,
+tr.row-hovered td {
+  background-color: #f0f5ff !important;
+}
+
+tr.row-hovered .user-table__action {
+  background: #f0f5ff;
+}
+
+tr.row-hovered .user-table__action--edit:hover {
+  background: #c4f5d8;
+  border-color: #159649;
+}
+
+tr.row-hovered .user-table__action--delete:hover {
+  background: #f5dddf;
+  border-color: #e51156;
+}

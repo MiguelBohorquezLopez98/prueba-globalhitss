@@ -1,0 +1,63 @@
+<div class="login">
+  <!-- Left panel: brand/blue -->
+  <div class="login__panel login__panel--brand">
+    <div class="login__brand">
+      <mat-icon class="login__brand-icon">manage_accounts</mat-icon>
+      <h2 class="login__brand-title">Administración<br>de Usuarios</h2>
+      <p class="login__brand-sub">Sistema de gestión de personal</p>
+    </div>
+  </div>
+
+  <!-- Right panel: form/white -->
+  <div class="login__panel login__panel--form">
+    <div class="login__card">
+      <div class="login__logo">
+        <p class="login__subtitle">Módulo de Administración</p>
+        <h1 class="login__title">Iniciar sesión</h1>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <mat-form-field class="login__field" appearance="outline">
+          <mat-label>Correo electrónico</mat-label>
+          <input matInput formControlName="email" type="email" autocomplete="email" />
+          @if (form.get('email')?.hasError('email')) {
+            <mat-error>Ingrese un email válido</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field class="login__field" appearance="outline">
+          <mat-label>Contraseña</mat-label>
+          <input matInput
+            [type]="showPassword ? 'text' : 'password'"
+            formControlName="password"
+            autocomplete="current-password" />
+          <button mat-icon-button matSuffix type="button"
+            (click)="togglePassword()"
+            [attr.aria-label]="showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'">
+            <mat-icon>{{ showPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          @if (form.get('password')?.hasError('required')) {
+            <mat-error>La contraseña es requerida</mat-error>
+          }
+        </mat-form-field>
+
+        @if (errorMsg) {
+          <p class="login__error">{{ errorMsg }}</p>
+        }
+
+        <button
+          mat-flat-button
+          class="login__submit"
+          type="submit"
+          [disabled]="loading || form.invalid"
+          color="primary">
+          @if (loading) {
+            <mat-spinner diameter="20" />
+          } @else {
+            Ingresar
+          }
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

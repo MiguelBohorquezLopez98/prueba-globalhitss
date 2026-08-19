@@ -1,0 +1,263 @@
+// ── Variables exactas del Figma ─────────────────────────────
+$fd-bg:          #f3f4f6;
+$fd-border:      #c3c8d2;
+$fd-text:        #42526e;
+$fd-drop-bg:     #dfe2e7;
+$fd-input-bg:    #ffffff;
+$fd-input-border:#dfe2e7;
+$fd-placeholder: rgba(66, 82, 110, 0.3);
+$fd-btn-primary: #006ab2;
+$fd-btn-cancel:  #dfe1e5;
+$fd-radius:      4px;
+
+// Panel override: elimina padding y aplica radius exacto del Figma
+.user-dialog-panel {
+  .mdc-dialog__surface {
+    padding: 0 !important;
+    border-radius: $fd-radius !important;
+    overflow: hidden !important;
+    background: $fd-bg !important;
+  }
+}
+
+// ── Overlay de carga (compartido por todos los diálogos) ────
+.dialog-loading-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(243, 244, 246, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  border-radius: $fd-radius;
+}
+
+// ── Contenedor principal ────────────────────────────────────
+.uform {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Roboto', sans-serif;
+  background: $fd-bg;
+
+  // ── Title bar ─────────────────────────────────────────────
+  &__title-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 74px;
+    padding: 0 25px;
+    background: $fd-bg;
+    border-bottom: 1px solid $fd-border;
+    border-radius: $fd-radius $fd-radius 0 0;
+  }
+
+  &__title {
+    font-family: 'Red Hat Display', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #435370;
+  }
+
+  &__close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    color: $fd-text;
+    width: 29px;
+    height: 29px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background 0.15s;
+    padding: 0;
+
+    &:hover { background: $fd-border; }
+  }
+
+  // ── Body ──────────────────────────────────────────────────
+  &__body {
+    background: $fd-bg;
+    padding: 20px 25px 8px;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 14px;
+
+    @media (max-width: 600px) { grid-template-columns: 1fr; }
+  }
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  // Label exacto del Figma: Roboto Bold 16px #42526e
+  &__label {
+    font-family: 'Roboto', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: $fd-text;
+    line-height: 1;
+  }
+
+  // ── Dropdown (fill appearance, bg #dfe2e7) ─────────────────
+  &__select-field {
+    width: 100%;
+
+    // CSS custom property de Angular Material 21 para el fondo del fill
+    --mdc-filled-text-field-container-color: #{$fd-drop-bg};
+    --mdc-filled-text-field-focus-container-color: #{$fd-drop-bg};
+    --mdc-filled-text-field-hover-container-color: #{$fd-drop-bg};
+    --mat-select-panel-background-color: #{$fd-drop-bg};
+
+    .mat-mdc-text-field-wrapper {
+      background: $fd-drop-bg !important;
+      border-radius: $fd-radius !important;
+      padding: 0 12px !important;
+    }
+
+    // Fuerza el fondo en el elemento MDC interno
+    .mdc-text-field--filled { background: $fd-drop-bg !important; }
+
+    .mat-mdc-form-field-flex { height: 45px; align-items: center; }
+    .mat-mdc-form-field-infix { padding: 0 !important; min-height: unset; }
+    .mdc-line-ripple { display: none !important; }
+    .mat-mdc-form-field-focus-overlay { display: none !important; }
+    .mat-mdc-form-field-subscript-wrapper { margin: 0; }
+
+    .mat-mdc-select-value,
+    .mat-mdc-select-trigger { color: $fd-text; font-size: 16px; }
+
+    .mat-mdc-select-placeholder { color: $fd-placeholder !important; font-size: 16px; }
+    .mat-mdc-select-arrow { color: $fd-text; }
+
+    .mdc-text-field--filled .mdc-line-ripple::before,
+    .mdc-text-field--filled .mdc-line-ripple::after { display: none !important; }
+  }
+
+  // ── Textbox (outline appearance, bg blanco) ────────────────
+  &__text-field {
+    width: 100%;
+
+    .mat-mdc-text-field-wrapper {
+      background: $fd-input-bg !important;
+      border-radius: $fd-radius !important;
+    }
+
+    .mat-mdc-form-field-infix { padding: 10px 0 !important; min-height: unset; }
+
+    // Borde outline exacto del Figma
+    .mdc-notched-outline__leading,
+    .mdc-notched-outline__notch,
+    .mdc-notched-outline__trailing {
+      border-color: $fd-input-border !important;
+    }
+
+    input { font-size: 15px; color: $fd-text; }
+  }
+
+  // ── Action bar ─────────────────────────────────────────────
+  &__action-bar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    height: 74px;
+    padding: 0 25px;
+    background: $fd-bg;
+    border-top: 1px solid $fd-border;
+    border-radius: 0 0 $fd-radius $fd-radius;
+  }
+
+  // ── Botones exactos del Figma ──────────────────────────────
+  &__btn {
+    height: 37px;
+    padding: 0 20px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: opacity 0.15s;
+
+    &:disabled { opacity: 0.5; cursor: not-allowed; }
+    &:hover:not(:disabled) { opacity: 0.85; }
+
+    &--primary {
+      background: $fd-btn-primary;
+      color: #ffffff;
+      min-width: 120px;
+    }
+
+    &--cancel {
+      background: $fd-btn-cancel;
+      color: $fd-text;
+      min-width: 100px;
+    }
+  }
+}
+
+// ── Confirm dialog panel (tokens exactos del Figma) ────────────
+.confirm-dialog-panel {
+  .mdc-dialog__surface {
+    padding: 0 !important;
+    border-radius: 5px !important;
+    background: #ffffff !important;
+    box-shadow: 3px 3px 5px 0px rgba(0, 0, 0, 0.25) !important;
+    overflow: hidden !important;
+  }
+}
+
+.cdialog {
+  position: relative;
+  padding: 30px 23px 17px;
+
+  &__message {
+    font-family: 'Roboto', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(0, 4, 10, 0.7);
+    margin: 0 0 28px 0;
+    line-height: normal;
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+  }
+
+  &__btn {
+    width: 81px;
+    height: 29px;
+    border-radius: 4px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    cursor: pointer;
+    line-height: 1;
+    transition: opacity 0.15s;
+
+    &:hover { opacity: 0.85; }
+
+    &--accept {
+      background: #2f7de3;
+      color: #ffffff;
+      border: none;
+    }
+
+    &--cancel {
+      background: transparent;
+      color: #2f7de3;
+      border: 0.5px solid rgba(0, 0, 0, 0.2);
+    }
+  }
+}
